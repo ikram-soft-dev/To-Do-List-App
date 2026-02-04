@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid">
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">Edit Task</h1>
+    <div class="sub">Update title, notes, priority and due date.</div>
+
+    <form method="post" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <div class="field">
+        <label>Title</label>
+        <input name="title" type="text" value="{{ task.title }}" required />
+      </div>
+
+      <div class="field">
+        <label>Priority</label>
+        <select name="priority">
+          <option value="Low" {% if task.priority=='Low' %}selected{% endif %}>Low</option>
+          <option value="Medium" {% if task.priority=='Medium' %}selected{% endif %}>Medium</option>
+          <option value="High" {% if task.priority=='High' %}selected{% endif %}>High</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Due Date</label>
+        <input type="date" name="due_date" value="{{ task.due_date.isoformat() if task.due_date else '' }}" />
+      </div>
+
+      <div class="field">
+        <label>Notes</label>
+        <textarea name="notes" placeholder="Optional notes...">{{ task.notes or '' }}</textarea>
+      </div>
+
+      <div class="row">
+        <label style="display:flex; gap:10px; align-items:center; cursor:pointer;">
+          <input name="is_done" type="checkbox" {% if task.is_done %}checked{% endif %} />
+          <span class="small">Mark as completed</span>
+        </label>
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-ghost" href="{{ url_for('main.tasks') }}">Cancel</a>
+      </div>
+    </form>
+  </div></div>
+
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">Task info</h1>
+    <div class="sub">Details for this task.</div>
+    <div class="divider"></div>
+
+    <div class="small">
+      <b>ID:</b> <span class="muted">{{ task.id }}</span><br/>
+      <b>Created:</b> <span class="muted">{{ fmt_dt(task.created_at) }}</span><br/>
+      <b>Updated:</b> <span class="muted">{{ fmt_dt(task.updated_at) }}</span><br/>
+      <b>Due:</b> <span class="muted">{{ fmt_date(task.due_date) if task.due_date else '-' }}</span><br/>
+      <b>Priority:</b> <span class="muted">{{ task.priority }}</span>
+    </div>
+  </div></div>
+</div>
+{% endblock %}

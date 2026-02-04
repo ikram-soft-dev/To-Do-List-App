@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid">
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">Create account</h1>
+    <div class="sub">Start tracking tasks in seconds.</div>
+
+    <form method="post" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <div class="field">
+        <label>Username</label>
+        <input name="username" type="text" minlength="3" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input name="password" type="password" minlength="6" required />
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <button class="btn btn-primary" type="submit">Create Account</button>
+        <span class="small">Already registered? <a class="pill" href="{{ url_for('main.login') }}">Login</a></span>
+      </div>
+    </form>
+  </div></div>
+
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">Tip</h1>
+    <div class="sub">Use a strong password and a unique username.</div>
+    <div class="divider"></div>
+    <div class="small">Database: SQLite • Driver: Built-in</div>
+  </div></div>
+</div>
+{% endblock %}

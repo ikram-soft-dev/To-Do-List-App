@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid">
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">Welcome back</h1>
+    <div class="sub">Login to continue managing your tasks.</div>
+
+    <form method="post" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <div class="field">
+        <label>Username</label>
+        <input name="username" type="text" placeholder="e.g. ikram" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Your password" required />
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <button class="btn btn-primary" type="submit">Login</button>
+        <span class="small">No account? <a class="pill" href="{{ url_for('main.register') }}">Create one</a></span>
+      </div>
+    </form>
+  </div></div>
+
+  <div class="card"><div class="card-inner">
+    <h1 class="h1">New Features</h1>
+    <div class="sub">Search • Filters • Priority • Due date • Notes</div>
+    <div class="divider"></div>
+    <div class="row">
+      <span class="pill pill-green">Secure passwords</span>
+      <span class="pill">Private tasks</span>
+      <span class="pill pill-yellow">Sort & Filters</span>
+    </div>
+  </div></div>
+</div>
+{% endblock %}
